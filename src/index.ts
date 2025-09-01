@@ -60,10 +60,10 @@ export function determineStatementRanges(
 
   /** Start of the current statement. */
   let start = 0;
+  const end = sql.length;
   /** Tracks the current content position in the current token. */
   let head = start;
   let tail = head;
-  const end = head + sql.length;
 
   /** Set when anything else but comments were found for the current statement. */
   let haveContent = false;
@@ -126,12 +126,6 @@ export function determineStatementRanges(
    * Strings Comments and Delimiter switch case handler
    */
   function handleStringsCommentsAndDelimiter(): void {
-    function skipToEndOfLine(): void {
-      while (tail < end && sql[tail] !== "\n") {
-        tail++;
-      }
-    }
-
     switch (sql[tail]) {
       case "/": {
         // Possible multi line comment or hidden (conditional) command.
@@ -359,6 +353,12 @@ export function determineStatementRanges(
         tail++;
 
         break;
+    }
+
+    function skipToEndOfLine(): void {
+      while (tail < end && sql[tail] !== "\n") {
+        tail++;
+      }
     }
   }
 
